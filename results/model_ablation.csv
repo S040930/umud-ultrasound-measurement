@@ -1,0 +1,28 @@
+task,model,variant,dice,note,source
+APO,U-Net,"EfficientNet-B4, 512x768 full width, 40 ep + SWA10, seed 0",0.85039,deployment recipe,dice_goal/final_report.md
+APO,U-Net,"same, seed 1",0.85049,,dice_goal/final_report.md
+APO,U-Net,"EfficientNet-B4, 512x704, 40 ep + 20 ep lr 5e-5",0.84788,0.8479 baseline used for paired comparisons,dice_goal/final_report.md
+APO,U-Net,"EfficientNet-B4, 512x704 + SWA10",0.84717,,dice_goal/final_report.md
+APO,U-Net,"EfficientNet-B3, 512x704 + SWA10",0.84706,capacity is not the bottleneck,dice_goal/final_report.md
+APO,U-Net++,"B4 encoder, 512x704 + SWA",0.84716,,dice_goal/final_report.md
+APO,SegFormer,"MiT-B1 encoder, 512x704 + SWA",0.84681,,dice_goal/final_report.md
+APO,U-Net,"B4, 60 epochs",0.84645,,dice_goal/final_report.md
+APO,U-Net,B4 + scSE decoder,0.84637,,dice_goal/final_report.md
+APO,U-Net,B4 + Tversky 0.3/0.7,0.84566,,dice_goal/final_report.md
+APO,U-Net,B3 + self-supervised ultrasound init,0.84442,no gain over ImageNet,dice_goal/final_report.md
+APO,U-Net,B3 + FASC transfer init,0.84432,no gain over ImageNet,dice_goal/final_report.md
+APO,U-Net,"B5, 512x704 + SWA",0.84337,,dice_goal/final_report.md
+APO,U-Net,"B4, 640x880 (1.25x)",0.84211,,dice_goal/final_report.md
+APO,DeepLabV3+,"B4 encoder, 512x704 + SWA",0.84053,,dice_goal/final_report.md
+APO,U-Net,B4 + CLAHE,0.83951,,dice_goal/final_report.md
+APO,Mask2Former,"Swin-T, 40 ep",0.84835,different protocol family,mask2former/README.md
+FASC,U-Net,"EfficientNet-B3, BOX labels, 512x768, 40 ep",0.45855,best FASC Dice,dice_goal/RESULTS.md
+FASC,U-Net,"same recipe, >0.5 labels",0.38801,1-px lines fragment at 0.5 threshold,dice_goal/RESULTS.md
+FASC,U-Net,"ResNet-34, 512x512, weak aug",0.3514,historical baseline,dice_goal/RESULTS.md
+FASC,U-Net,"EfficientNet-B3 Tversky 0.3/0.7, 384x576",0.2577,"selected by measurement error, not Dice",server_export/README.md
+FASC,HRNet,"HRNet-W18, 40 ep",0.44152,,hrnet/results/report.md
+FASC,HRNet,HRNet-W18 + Tversky 0.7/0.3,0.42641,,hrnet/results/precision_report.md
+FASC,Mask2Former,"Swin-T, 40 ep",0.42259,,mask2former/README.md
+FASC,Mask2Former,Swin-T + foreground sampling,0.43425,,mask2former/README.md
+FASC,UltraSam (ViT-SAM),"U1 e14, task-adapted",0.32167,512x768 protocol; 0.33272 at 512x512,ultrasam_fasc/U1_REPORT.md
+FASC,UltraSam (ViT-SAM),"U1 e22, task-adapted",0.32000,reported in chain audit selection table,analysis/fasc_optimization/u1_chain_20261115/REPORT.md

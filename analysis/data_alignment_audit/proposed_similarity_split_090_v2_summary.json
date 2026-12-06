@@ -1,0 +1,46 @@
+{
+  "status": "exploratory proposed split, NOT independent patient/video split; requires retraining",
+  "source_manifest_sha256": "f377a371701cc0af546e59eebfdc1317af031f4080efbe2425a21523a26efc08",
+  "component_mapping_sha256": "34d261c6cd883260c06f32c90b7693e0429a8ef949ff024177a5366bdb7548a9",
+  "candidate_manifest_sha256": "4f650425d40200ccff8300a95adfb16fd472af3d1e69ed873e65078ecc0d12c4",
+  "threshold": 0.9,
+  "seed": 42,
+  "validation_fold": 4,
+  "validation_fold_rule": "minimize maximum per-task component proportion",
+  "fold_max_component_proportions": [
+    0.8875598086124402,
+    0.3380952380952381,
+    0.7679425837320574,
+    0.4081145584725537,
+    0.1937799043062201
+  ],
+  "fold_counts": [
+    {
+      "apo": 209,
+      "fasc": 418
+    },
+    {
+      "apo": 210,
+      "fasc": 418
+    },
+    {
+      "apo": 210,
+      "fasc": 418
+    },
+    {
+      "apo": 209,
+      "fasc": 419
+    },
+    {
+      "apo": 210,
+      "fasc": 418
+    }
+  ],
+  "components": 1293,
+  "largest_component_images": 371,
+  "historical_validation_images": 627,
+  "candidate_validation_images": 628,
+  "validation_intersection": 137,
+  "seconds": 0.09246070899826009,
+  "peak_rss_mib": 36.65625
+}

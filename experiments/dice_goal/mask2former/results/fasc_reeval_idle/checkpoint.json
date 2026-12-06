@@ -1,0 +1,6 @@
+{
+  "task": "fasc",
+  "checkpoint": "runs/fasc_full_b4/best.pt",
+  "epoch": 29,
+  "dice512box": 0.4225858958157518
+}

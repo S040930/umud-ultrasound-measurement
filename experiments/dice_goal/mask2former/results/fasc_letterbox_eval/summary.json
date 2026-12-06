@@ -1,0 +1,7 @@
+{
+  "n": 418,
+  "square_mean": 0.4225858958157518,
+  "letterbox_mean": 0.4147245138084155,
+  "delta": -0.007861382007336253,
+  "note": "zero padding visible to model; no pixel_mask; normalized coordinates assume original image/label alignment"
+}

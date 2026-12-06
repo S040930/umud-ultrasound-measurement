@@ -1,0 +1,6 @@
+{
+  "task": "apo",
+  "checkpoint": "runs/apo_full_b4/best.pt",
+  "epoch": 36,
+  "dice512box": 0.848347280808204
+}

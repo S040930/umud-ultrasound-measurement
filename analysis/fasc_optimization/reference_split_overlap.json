@@ -1,0 +1,22 @@
+{
+  "n_images": 418,
+  "n_groups": 187,
+  "images_in_ref_train": 337,
+  "images_in_ref_holdout": 81,
+  "image_leak_fraction": 0.80622009569378,
+  "groups_in_ref_train": 152,
+  "group_leak_fraction": 0.8128342245989305,
+  "all_dice": 0.36801156600717977,
+  "leaked_dice": 0.3673994560753522,
+  "heldout_dice": 0.3705582456000921,
+  "leaked_recall": 0.6371389250967381,
+  "heldout_recall": 0.6516784010645708,
+  "fold_counts": {
+    "2": 82,
+    "3": 89,
+    "0": 81,
+    "1": 96,
+    "4": 70
+  },
+  "caveat": "reproduced from archive-2/prep.py + train_seg.py seed 0, fold 0; cv2 dHash grouping"
+}

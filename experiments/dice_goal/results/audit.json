@@ -1,0 +1,22 @@
+{
+  "apo": {
+    "n_train": 838,
+    "n_val": 210,
+    "exact_file_cross": 0,
+    "exact_gray_cross": 0,
+    "dhash_le4_cross": 0,
+    "min_dhash": 5,
+    "group_cross": 0,
+    "component_cross": 0
+  },
+  "fasc": {
+    "n_train": 1673,
+    "n_val": 418,
+    "exact_file_cross": 0,
+    "exact_gray_cross": 0,
+    "dhash_le4_cross": 0,
+    "min_dhash": 5,
+    "group_cross": 0,
+    "component_cross": 0
+  }
+}

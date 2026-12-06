@@ -1,0 +1,11 @@
+{
+  "task": "apo",
+  "best_epoch": 36,
+  "dice512box": 0.848347280808204,
+  "target": 0.85,
+  "baseline": 0.8479,
+  "target_met": false,
+  "baseline_exceeded": true,
+  "elapsed_seconds": 3430.388727652,
+  "smoke": false
+}

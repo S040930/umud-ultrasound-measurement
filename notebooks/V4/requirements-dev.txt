@@ -1,0 +1,3 @@
+-r requirements-prod.txt
+jupyterlab==4.3.5
+nbformat==5.10.4

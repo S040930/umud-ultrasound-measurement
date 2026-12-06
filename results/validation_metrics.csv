@@ -1,0 +1,17 @@
+metric,value,unit,n,protocol,source
+APO Dice,0.8504,Dice,210,"canonical 512x512, single fold, best epoch; seed 0",dice_goal/final_report.md
+APO Dice,0.8505,Dice,210,"same, seed 1",dice_goal/final_report.md
+APO 5-fold pooled Dice,0.82876,Dice,1048,"per-fold SWA weights, no epoch selection",server_export/UMUD_实验总记录.md
+FASC Dice,0.45855,Dice,418,"canonical 512x512, BOX labels, best epoch",dice_goal/final_report.md
+FASC Dice,0.38801,Dice,418,"same recipe, >0.5 labels",dice_goal/final_report.md
+MT MAE,0.311,mm,210,"B4 APO 512x768, inner-vertical, deployment input",two_model_geometry/REPORT.md
+MT median AE,0.132,mm,210,same,two_model_geometry/REPORT.md
+MT p90 AE,0.421,mm,210,same,two_model_geometry/REPORT.md
+MT Pearson r,0.974,r,210,same,two_model_geometry/REPORT.md
+MT bias (pred-GT),-0.19,mm,210,same,two_model_geometry/REPORT.md
+PA matched-segment angle MAE,1.061,deg,418,"Tversky FASC, 512 grid, 0.09 mm/px",two_model_geometry/REPORT.md
+PA matched-segment angle MAE,1.045,deg,418,public R34 FASC,two_model_geometry/REPORT.md
+PA image-level MAE,1.705,deg,418,"Tversky FASC, controlled APO",two_model_geometry/REPORT.md
+FL image-level MAE,3.11,mm,418,"Tversky FASC, controlled APO",two_model_geometry/REPORT.md
+FASC segment detection rate,0.607,fraction,418,Tversky; matched / GT segments,two_model_geometry/REPORT.md
+FASC extra segments,2.82,segments/image,418,Tversky,two_model_geometry/REPORT.md

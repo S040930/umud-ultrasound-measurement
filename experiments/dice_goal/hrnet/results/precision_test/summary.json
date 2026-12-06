@@ -1,0 +1,9 @@
+{
+  "n": 309,
+  "checkpoint_epoch": 22,
+  "elapsed_seconds": 21.770306345999415,
+  "gpu_peak_gib": 0.3690762519836426,
+  "rss_peak_gib": 1.2260818481445312,
+  "threshold": 0.5,
+  "labels_available": false
+}

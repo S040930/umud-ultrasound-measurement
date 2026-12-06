@@ -1,0 +1,11 @@
+{
+  "task": "fasc",
+  "best_epoch": 29,
+  "dice512box": 0.4225858958157518,
+  "target": 0.45,
+  "baseline": 0.4585,
+  "target_met": false,
+  "baseline_exceeded": false,
+  "elapsed_seconds": 6314.838388316,
+  "smoke": false
+}

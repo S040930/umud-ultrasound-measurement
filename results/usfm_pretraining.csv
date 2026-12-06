@@ -1,0 +1,7 @@
+encoder,init,dice,mt_mae_mm,note
+ResNet-50,ImageNet,0.7959,0.337,"frozen encoder, 5 ep decoder probe"
+ResNet-50,RadImageNet,0.7929,0.379,no advantage
+BEiT,random,0.6693,1.105,"frozen encoder, FPN decoder"
+BEiT,USFM,0.7650,0.337,ultrasound pretraining is real but below B4
+BEiT,"USFM, full fine-tune 224",0.8135,0.278,"MT better, FL downstream worse by 0.193 mm"
+EfficientNet-B4 (deployed),ImageNet,0.8413,0.311,reference on the same 210 APO images

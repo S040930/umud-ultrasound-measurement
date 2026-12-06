@@ -1,0 +1,12 @@
+{
+  "sampled_train_images": 64,
+  "matched_foreground_mask_calls": 640,
+  "checkpoint_epoch": 29,
+  "seed": 0,
+  "points": 8028160,
+  "foreground_fraction": 0.030352783203125,
+  "near_2px_fraction": 0.11878574916294643,
+  "uniform_foreground_fraction": 0.009404147401147958,
+  "uniform_near_2px_fraction": 0.038138502471301024,
+  "note": "training images and augmentation, checkpoint evaluation mode; auxiliary decoder loss calls repeated, not independent samples; foreground inferred as nonempty mask under half image"
+}

@@ -1,0 +1,8 @@
+study,model,target,pred,angle_oracle,selection_oracle,unit,note
+two_model_geometry (val_segment_gap.py),Tversky B3,PA,1.705,1.479,1.637,deg,angle oracle replaces matched-segment angle; selection oracle keeps detected GT segments
+two_model_geometry (val_segment_gap.py),public R34,PA,1.532,1.348,1.581,deg,
+two_model_geometry (val_segment_gap.py),BOX B3,PA,1.906,1.733,2.061,deg,
+two_model_geometry (val_segment_gap.py),Tversky B3,FL,3.11,3.11,3.02,mm,FL angle-oracle column is invariant by construction: intersections are not recomputed
+two_model_geometry (val_segment_gap.py),public R34,FL,3.25,3.25,3.00,mm,same construction caveat
+two_model_geometry (val_segment_gap.py),BOX B3,FL,3.98,3.98,4.23,mm,same construction caveat
+U1 chain audit (audit_oracles.py),UltraSam U1 e22,FL,5.6281,5.1220,6.6265,mm,all intersections recomputed; angle+position oracle 5.0361 mm; selection oracle worse

@@ -1,0 +1,8 @@
+{
+  "count": 418,
+  "mean_dice": 0.45846255184595064,
+  "max_abs_dice_difference_to_recorded": 0.0038895371450797245,
+  "mean_abs_dice_difference_to_recorded": 0.0005386384427506686,
+  "elapsed_seconds": 45.88986262900289,
+  "gpu_peak_gib": 2.0047264099121094
+}

@@ -1,0 +1,18 @@
+{
+  "task": "fasc",
+  "baseline_size": "square512",
+  "candidate_size": "square512",
+  "baseline_contrast": "raw",
+  "candidate_contrast": "raw",
+  "baseline_loss": "bce_dice",
+  "candidate_loss": "focal_dice",
+  "seed": 42,
+  "n_images": 418,
+  "n_groups": 179,
+  "candidate_minus_baseline_dice_mean": -0.002782216282719968,
+  "cluster_bootstrap_95_percentile": [
+    -0.005243638122882805,
+    0.0019718885186130234
+  ],
+  "caveat": "Descriptive image-weighted group bootstrap; grouping approximates image similarity, not confirmed subject identity; excludes training randomness and validation selection."
+}

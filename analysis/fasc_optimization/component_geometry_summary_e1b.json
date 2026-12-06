@@ -1,0 +1,13 @@
+{
+  "gt_long_components": 20.535885167464116,
+  "gt_detected": 14.944976076555024,
+  "detection_rate": 0.7446575147442557,
+  "orientation_mae": 1.5075424630439611,
+  "orientation_median": 1.1341979061867062,
+  "orientation_p90": 3.1100013444901906,
+  "n_orientation": 14.944976076555024,
+  "mean_component_hit": 0.6869338546340747,
+  "pred_component_purity": 0.6318064860247751,
+  "n_pred_components": 27.495215311004785,
+  "n_images": 418
+}

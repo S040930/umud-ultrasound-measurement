@@ -1,0 +1,15 @@
+{
+  "architecture": "hrnet_w18.ms_in1k",
+  "weight_sha256": "357e0f9eeff80b2b4fd85908295a1a28ca9448e590f4e1a3483d4ba4b90c75a7",
+  "seed": 0,
+  "epochs": 40,
+  "batch": 8,
+  "accumulation": 1,
+  "lr": 0.0003,
+  "weight_decay": 0.0001,
+  "torch": "2.4.1",
+  "timm": "1.0.31",
+  "gpu": "NVIDIA GeForce RTX 4080 SUPER",
+  "selection": "512x768 grid Dice",
+  "inference": "512x512 direct"
+}

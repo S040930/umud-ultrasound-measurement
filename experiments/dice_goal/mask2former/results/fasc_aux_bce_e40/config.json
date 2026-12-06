@@ -1,0 +1,29 @@
+{
+  "task": "fasc",
+  "model": "facebook/mask2former-swin-tiny-ade-semantic",
+  "revision": "c8cf1b5e823aee214d937d0d001c1850ba44ef6a",
+  "weight_sha256": "97bb47771b1f679d0d8b2de75f2d48ce8ad53a60ab56d489c792d48ccb044500",
+  "model_config_sha256": "7929dfd52f551f8dc0d6302dc9329abc7741277c8e853c5abcd479776745e65e",
+  "processor_config_sha256": "2cc071ffa594ec111c765acfcf18e279ef61f0ac09f493fb331704d4b6220e3c",
+  "manifest_sha256": "4f650425d40200ccff8300a95adfb16fd472af3d1e69ed873e65078ecc0d12c4",
+  "epochs": 40,
+  "seed": 0,
+  "batch": 4,
+  "accumulation": 1,
+  "gpu": "NVIDIA GeForce RTX 4080 SUPER",
+  "total_vram": 33929953280,
+  "torch": "2.4.1",
+  "image_mean": [
+    0.48500001430511475,
+    0.4560000002384186,
+    0.4059999883174896
+  ],
+  "image_std": [
+    0.2290000021457672,
+    0.2239999920129776,
+    0.22499999403953552
+  ],
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "aux_weight": 1.0
+}

@@ -1,0 +1,64 @@
+{
+  "apo": {
+    "historical": {
+      "n": 309,
+      "median": 0.2669863998889923,
+      "p90": 0.389089959859848,
+      "at_least_085": 0,
+      "at_least_090": 0,
+      "file_sha256_matches": 0,
+      "gray_sha256_matches": 0,
+      "validation_n": 209,
+      "validation_median": 0.35395729541778564,
+      "validation_p90": 0.6398326992988588,
+      "validation_at_least_090": 0,
+      "validation_group_mean": 0.4655666669264549
+    },
+    "similarity090": {
+      "n": 309,
+      "median": 0.2690926492214203,
+      "p90": 0.3932692289352417,
+      "at_least_085": 0,
+      "at_least_090": 0,
+      "file_sha256_matches": 0,
+      "gray_sha256_matches": 0,
+      "validation_n": 210,
+      "validation_median": 0.42221878468990326,
+      "validation_p90": 0.722262281179428,
+      "validation_at_least_090": 0,
+      "validation_group_mean": 0.4532896417860172
+    }
+  },
+  "fasc": {
+    "historical": {
+      "n": 309,
+      "median": 0.2673245370388031,
+      "p90": 0.36844723820686337,
+      "at_least_085": 0,
+      "at_least_090": 0,
+      "file_sha256_matches": 0,
+      "gray_sha256_matches": 0,
+      "validation_n": 418,
+      "validation_median": 0.4230141341686249,
+      "validation_p90": 0.7713670909404755,
+      "validation_at_least_090": 12,
+      "validation_group_mean": 0.46014707800240684
+    },
+    "similarity090": {
+      "n": 309,
+      "median": 0.2717994451522827,
+      "p90": 0.3589673817157745,
+      "at_least_085": 0,
+      "at_least_090": 0,
+      "file_sha256_matches": 0,
+      "gray_sha256_matches": 0,
+      "validation_n": 418,
+      "validation_median": 0.3233785629272461,
+      "validation_p90": 0.6657489240169525,
+      "validation_at_least_090": 0,
+      "validation_group_mean": 0.43550084727376803
+    }
+  },
+  "seconds": 44.43814883400046,
+  "peak_rss_mib": 198.375
+}

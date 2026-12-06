@@ -1,0 +1,24 @@
+{
+  "task": "fasc",
+  "size": "square512",
+  "n": 418,
+  "pooled_pixels": {
+    "tp": 287139,
+    "fp": 710565,
+    "fn": 324876,
+    "fp_within_1_pixels": 396118,
+    "fp_within_1_fraction": 0.5574690563143414,
+    "fn_within_1_pixels": 115640,
+    "fn_within_1_fraction": 0.3559511936862064,
+    "fp_within_2_pixels": 490270,
+    "fp_within_2_fraction": 0.6899720644838966,
+    "fn_within_2_pixels": 143405,
+    "fn_within_2_fraction": 0.44141457048227634,
+    "fp_within_4_pixels": 518258,
+    "fp_within_4_fraction": 0.7293604385242729,
+    "fn_within_4_pixels": 170889,
+    "fn_within_4_fraction": 0.5260130018837956
+  },
+  "metric": "Chebyshev pixel radius on common 512 grid; no change to official Dice",
+  "probabilities": "float16; reported counts may differ slightly from stored FP32 metrics"
+}

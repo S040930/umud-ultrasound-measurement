@@ -1,0 +1,15 @@
+task_a,id_a,split_a,group_a,task_b,id_b,split_b,group_b,similarity
+fasc,image_0028.tif,validation,be9ef896bdd8339b,fasc,image_0327.tif,train,ec7d29f9d92aa622,0.9088844060897827
+fasc,image_0109.tif,train,8db85e37b915da12,fasc,image_0259.tif,validation,be9ef896bdd8339b,0.9152061343193054
+fasc,image_2454.tif,validation,3921ea32c44d5020,fasc,image_2456.tif,train,9f88c16d78dedf4c,0.9259020686149597
+fasc,image_2455.tif,validation,3921ea32c44d5020,fasc,image_2456.tif,train,9f88c16d78dedf4c,0.9660782217979431
+fasc,image_2456.tif,train,9f88c16d78dedf4c,fasc,image_2457.tif,validation,bf6cc570b6e6a5fb,0.9509312510490417
+fasc,image_2458.tif,validation,bf6cc570b6e6a5fb,fasc,image_2459.tif,train,1d2ad775b87bb608,0.9136542081832886
+fasc,image_2471.tif,validation,33af2a914cb8a7ae,fasc,image_2472.tif,train,2e3aad4c67a173c0,0.909058153629303
+fasc,image_2474.tif,train,a3d02df59b0b7561,fasc,image_2475.tif,validation,eb490cd2bfa2017e,0.928033173084259
+fasc,image_2475.tif,validation,eb490cd2bfa2017e,fasc,image_2476.tif,train,7e5fa6788d9cd906,0.9477350115776062
+fasc,image_2475.tif,validation,eb490cd2bfa2017e,fasc,image_2477.tif,train,7e5fa6788d9cd906,0.9014557600021362
+fasc,image_2563.tif,validation,c1505b4a839e17ea,fasc,image_2564.tif,train,67b02ac7948b3482,0.9280191659927368
+fasc,image_2565.tif,train,59313824560ee08b,fasc,image_2566.tif,validation,3adc96d0add4229c,0.9109061360359192
+fasc,image_2572.tif,validation,29fb9b44b86ab6c4,fasc,image_2573.tif,train,0a9e85f918042251,0.951815128326416
+fasc,image_2672.tif,validation,37a6a1d4682df1e1,fasc,image_2673.tif,train,d49d282114be8c5b,0.9025896787643433

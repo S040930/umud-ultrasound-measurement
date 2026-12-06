@@ -1,0 +1,47 @@
+{
+  "apo": {
+    "n_images": 210,
+    "n_groups": 152,
+    "sigma": 6.0,
+    "threshold": 27,
+    "image_mean": {
+      "dice": 0.26188788771194205,
+      "precision": 0.2061251168738361,
+      "recall": 0.44029754576937463
+    },
+    "group_mean": {
+      "dice": 0.2667306209990237,
+      "precision": 0.21587087397379198,
+      "recall": 0.42711500147845294
+    }
+  },
+  "fasc": {
+    "n_images": 418,
+    "n_groups": 179,
+    "sigma": 3.0,
+    "threshold": 29,
+    "image_mean": {
+      "dice": 0.08746698494172761,
+      "precision": 0.04983595238407894,
+      "recall": 0.4821635622163833
+    },
+    "group_mean": {
+      "dice": 0.09298565283245215,
+      "precision": 0.05572522378691659,
+      "recall": 0.3328268738974247
+    }
+  },
+  "metadata": {
+    "manifest_sha256": "4f650425d40200ccff8300a95adfb16fd472af3d1e69ed873e65078ecc0d12c4",
+    "grid": "512x512",
+    "training_selection": "maximum mean component-level Dice",
+    "threshold_semantics": "floor(max(gray - GaussianBlur(gray), 0) * 255) >= integer threshold",
+    "seconds": 61.70996945799561,
+    "peak_rss_mib": 370.21875,
+    "versions": {
+      "numpy": "2.5.3",
+      "opencv": "5.0.0",
+      "pillow": "12.3.0"
+    }
+  }
+}

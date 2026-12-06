@@ -1,0 +1,30 @@
+{
+  "apo": {
+    "n": 209,
+    "label_brightness": 138.94431927424355,
+    "label_saturation": 9.935000161830128,
+    "label_fraction_color20": 0.2893525239367055,
+    "label_fraction_bright250": 0.00465435888082101,
+    "label_red_minus_green": -2.0891284178892278,
+    "shift_pm4_brightness": 119.98910774057191,
+    "shift_pm4_saturation": 8.347859736310038,
+    "shift_pm4_fraction_color20": 0.21636616713352527,
+    "shift_pm4_fraction_bright250": 0.0037757689227420955,
+    "shift_pm4_red_minus_green": -1.751782453868556
+  },
+  "fasc": {
+    "n": 418,
+    "label_brightness": 110.7463900765003,
+    "label_saturation": 5.781423923150754,
+    "label_fraction_color20": 0.11238024056575018,
+    "label_fraction_bright250": 0.008839726559072841,
+    "label_red_minus_green": -1.684808676975606,
+    "shift_pm4_brightness": 62.57038723022677,
+    "shift_pm4_saturation": 3.714863888873499,
+    "shift_pm4_fraction_color20": 0.020975504934233245,
+    "shift_pm4_fraction_bright250": 0.0001148297622283788,
+    "shift_pm4_red_minus_green": -1.2353487358539292
+  },
+  "seconds": 7.19325308300904,
+  "peak_rss_mib": 262.890625
+}

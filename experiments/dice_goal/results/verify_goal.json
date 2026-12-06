@@ -1,0 +1,42 @@
+{
+  "audit": {
+    "apo": {
+      "n_train": 838,
+      "n_val": 210,
+      "exact_file_cross": 0,
+      "exact_gray_cross": 0,
+      "dhash_le4_cross": 0,
+      "group_cross": 0,
+      "component_cross": 0
+    },
+    "fasc": {
+      "n_train": 1673,
+      "n_val": 418,
+      "exact_file_cross": 0,
+      "exact_gray_cross": 0,
+      "dhash_le4_cross": 0,
+      "group_cross": 0,
+      "component_cross": 0
+    }
+  },
+  "fasc": {
+    "task": "fasc",
+    "ckpt": "/root/UMUD/models/dice_goal/fasc_box_native_e40/fasc_best.pt",
+    "epoch": 20,
+    "input": "canonical",
+    "n": 418,
+    "dice_canonical": 0.4585462889491733
+  },
+  "apo": {
+    "task": "apo",
+    "ckpt": "/root/UMUD/models/dice_goal/apo_b4_cont20/apo_best.pt",
+    "epoch": 1,
+    "input": "native",
+    "n": 210,
+    "dice_canonical": 0.8478786579409321
+  },
+  "fasc_target": 0.45,
+  "apo_target": 0.85,
+  "fasc_pass": true,
+  "apo_pass": false
+}

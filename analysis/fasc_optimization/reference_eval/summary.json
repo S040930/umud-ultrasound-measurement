@@ -1,0 +1,30 @@
+{
+  "completed": true,
+  "checkpoint": "fasc_resnet34_384x576_f0.pt",
+  "checkpoint_sha256": "726aedc0914d15f9a60d2e2d319af8fa07cb857ecdeca0b2dcc3bc27d463b97c",
+  "encoder": "resnet34",
+  "input_size": [
+    384,
+    576
+  ],
+  "device": "mps",
+  "n": 418,
+  "n_groups": 179,
+  "image_mean": {
+    "dice": 0.36801156600717977,
+    "precision": 0.2613348296752871,
+    "recall": 0.6399563833584473,
+    "precision_1": 0.6941628025183304,
+    "recall_1": 0.7547620379883873,
+    "tolerance_f1": 0.7169382982283423
+  },
+  "group_mean": {
+    "dice": 0.34489157302765344,
+    "precision": 0.2477790600188113,
+    "recall": 0.5928801831614241,
+    "precision_1": 0.6670004525595038,
+    "recall_1": 0.7175787971725862,
+    "tolerance_f1": 0.682392185427098
+  },
+  "note": "reference notebook does not report Dice; this is the public single-fold checkpoint measured on our split"
+}
