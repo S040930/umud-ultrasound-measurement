@@ -1,5 +1,11 @@
 # 借鉴参考 notebook：418 验证集实测与可落地方案
 
+> Historical note: this report uses the original internal candidate IDs
+> (003, 007, 011, …). The public repository now names candidates
+> descriptively; the mapping is in
+> [`../../docs/candidate_guide.md`](../../docs/candidate_guide.md#legacy-mapping).
+
+
 日期：2026-11-10  
 对象：`umud-two-u-nets-texture-angle-lb-0-30652.ipynb` 的纹理 PA、FL 正弦辅助项、测量级融合。  
 性质：在固定 `similarity090` 划分的 418 张 FASC 验证图上做离线对照；PA/FL/MT 的“真值”来自 GT 掩膜经同一套参考几何计算，是**代理真值**，不是官方几何标注。测试集 LB 已在 §0.1 记录（三路融合 0.30835 vs V4 基线 0.35257）。
@@ -241,12 +247,12 @@ V5 的 FL 用线性 APO（`measure_linear`），参考用二次（`extend_centre
 | [submission_v5_texture_001.csv](../../results/submissions/submission_v5_texture_001.csv) | V5 + 纹理 PA（w=0.25，gate 4），FL/MT 不动 | 16.14 | 84.28 | 21.30 |
 | [submission_avg_v5_ref_001.csv](../../results/submissions/submission_avg_v5_ref_001.csv) | V5 与参考单折 50/50（无纹理） | 16.39 | 83.54 | 21.34 |
 | [submission_avg_texture_001.csv](../../results/submissions/submission_avg_texture_001.csv) | 两条纹理路径 50/50 | 16.25 | 83.54 | 21.34 |
-| [submission_ref_single_001.csv](../../results/submissions/submission_ref_single_001.csv) | 参考公开单折单路径 | 16.53 | 82.81 | 21.38 |
+| [submission_ref_single_001.csv](../../results/submissions/public_r34_single_fold.csv) | 参考公开单折单路径 | 16.53 | 82.81 | 21.38 |
 | [submission_avg_texture_v5fl_001.csv](../../results/submissions/submission_avg_texture_v5fl_001.csv) | 诊断变体：PA/MT 融合，FL 保留 V5（验证口径 0.0993，不推荐直接提交） | 16.25 | 84.28 | 21.34 |
 | [submission_avg_texture_ref75_001.csv](../../results/submissions/submission_avg_texture_ref75_001.csv) | 参考 75% / V5 25%，已不推荐（参考单折 0.33515） | 16.30 | 83.17 | 21.36 |
-| [submission_3way_v4v5ref_001.csv](../../results/submissions/submission_3way_v4v5ref_001.csv) | 三路融合：V5 0.4 + 参考 0.4 + V4 0.2，**LB 0.30835（当前最好）** | 16.32 | 83.96 | 21.34 |
-| [submission_4way_ens_001.csv](../../results/submissions/submission_4way_ens_001.csv) | V5 0.4 + 完整参考（单折+五折 50/50）0.4 + V4 0.2，待测 | 16.23 | 84.02 | 21.32 |
-| [submission_3way_ens_001.csv](../../results/submissions/submission_3way_ens_001.csv) | V5 0.4 + 五折参考 0.4 + V4 0.2，**LB 0.28653（当前最好）** | 16.25 | 84.07 | 21.30 |
+| [submission_3way_v4v5ref_001.csv](../../results/submissions/fusion_v5_public_single_v4.csv) | 三路融合：V5 0.4 + 参考 0.4 + V4 0.2，**LB 0.30835（当前最好）** | 16.32 | 83.96 | 21.34 |
+| [submission_4way_ens_001.csv](../../results/submissions/fusion_4way.csv) | V5 0.4 + 完整参考（单折+五折 50/50）0.4 + V4 0.2，待测 | 16.23 | 84.02 | 21.32 |
+| [submission_3way_ens_001.csv](../../results/submissions/fusion_v5_public5fold_v4.csv) | V5 0.4 + 五折参考 0.4 + V4 0.2，**LB 0.28653（当前最好）** | 16.25 | 84.07 | 21.30 |
 | [submission_3way_ens_w50_001.csv](../../results/submissions/submission_3way_ens_w50_001.csv) | V5 0.4 + 五折 0.5 + V4 0.1，待测 | 16.28 | 83.82 | 21.31 |
 | [submission_2way_ens_001.csv](../../results/submissions/submission_2way_ens_001.csv) | V5 0.5 + 五折 0.5（去掉 V4），待测 | 16.29 | 83.68 | 21.31 |
 

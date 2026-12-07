@@ -6,6 +6,7 @@ narrative and caveats are in [`docs/results.md`](../docs/results.md).
 | File | Contents |
 |---|---|
 | `leaderboard.csv` | verified submission ledger: recipe, public LB, evidence |
+| [`../docs/candidate_guide.md`](../docs/candidate_guide.md) | descriptive candidate names and the full lineage |
 | `validation_metrics.csv` | APO/FASC Dice, MT/PA/FL validation errors |
 | `geometry_ablation.csv` | 003 → 007 → 011 → 012, the two-model 008 and the public reference |
 | `oracle_decomposition.csv` | PA/FL error attribution, first version and corrected U1 audit |
@@ -22,7 +23,7 @@ from the server export. The CSVs in `submissions/` are byte copies of the
 retained files; each is about 11 KB and has 309 rows with columns
 `image_id,pa_deg,fl_mm,mt_mm`.
 
-`results/submissions/submission_3way_ens_001.csv` is the best **verified**
+`results/submissions/fusion_v5_public5fold_v4.csv` is the best **verified**
 artifact (public LB 0.28653). The participant-reported final private score is
 0.27686 (rank 143/689); that CSV is not retained and is not in this directory.
 
@@ -45,7 +46,7 @@ the submission format:
 
 ```python
 import pandas as pd
-df = pd.read_csv("results/submissions/submission_ours_flrefpool_011.csv")
+df = pd.read_csv("results/submissions/fl_centreline_runmean.csv")
 assert len(df) == 309 and df.image_id.is_unique
 assert df[["pa_deg", "fl_mm", "mt_mm"]].notna().all().all()
 ```

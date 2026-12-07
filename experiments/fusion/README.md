@@ -23,7 +23,7 @@ umud-fuse --out fused.csv a.csv:0.4 b.csv:0.4 c.csv:0.2
 ```
 
 The retained best artifact is
-[`results/submissions/submission_3way_ens_001.csv`](../../results/submissions/submission_3way_ens_001.csv)
+[`results/submissions/fusion_v5_public5fold_v4.csv`](../../results/submissions/fusion_v5_public5fold_v4.csv)
 (public LB 0.28653, V5 0.4 + public 5-fold 0.4 + V4 0.2). The component weights
 for V5/V4 are not in this repository, but the fused CSV can be submitted
 directly.

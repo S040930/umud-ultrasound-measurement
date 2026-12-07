@@ -1,4 +1,9 @@
-# 提交文件
+# 提交文件（历史台账）
+
+> Legacy filenames. The public repository now uses descriptive names;
+> see [`../docs/candidate_guide.md`](../docs/candidate_guide.md#legacy-mapping)
+> for the old → new mapping. This file is retained for provenance.
+
 
 本机只留五个，服务器 `/root/UMUD/submissions/` 有全部 17 个历史文件。
 

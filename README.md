@@ -1,6 +1,6 @@
 # UMUD — Measurement-First Ultrasound Muscle Analysis
 
-[中文说明](README.zh-CN.md) · [Method](docs/method.md) · [Results](docs/results.md) · [Reproduction](docs/reproduction.md)
+[中文说明](README.zh-CN.md) · [Method](docs/method.md) · [Results](docs/results.md) · [Candidates](docs/candidate_guide.md) · [Reproduction](docs/reproduction.md)
 
 Code and results for the **Kaggle UMUD Challenge**: automatic measurement of
 **muscle thickness (MT)**, **pennation angle (PA)** and **fascicle length (FL)**
@@ -21,8 +21,8 @@ model ablations, and the retained submission artifacts.
 
 | Result | Value | What it is |
 |---|---:|---|
-| **Public LB, best verified artifact** | **0.28653** | 3-way measurement-level fusion (`results/submissions/submission_3way_ens_001.csv`) |
-| **Public LB, best single model (no fusion)** | **0.31673** | B4 APO + B3 Tversky FASC + geometry corrections (`011`) |
+| **Public LB, best verified artifact** | **0.28653** | 3-way measurement-level fusion (`results/submissions/fusion_v5_public5fold_v4.csv`) |
+| **Public LB, best single model (no fusion)** | **0.31673** | B4 APO + B3 Tversky FASC + geometry corrections (`fl_centreline_runmean.csv`) |
 | **Single-model improvement** | **0.33138 → 0.31673 (−4.4%)** | two geometry corrections, same models |
 | APO Dice | **0.8504** | canonical 512×512, 210 validation images, single fold |
 | FASC Dice | **0.45855** | canonical 512×512, 418 validation images, BOX labels |
@@ -140,15 +140,19 @@ PA depth extrapolation, and the unguarded sine fallback that produced a
 
 ### Leaderboard progression (verified artifacts)
 
-| Candidate | Change | Public LB |
-|---|---|---:|
-| `003` | B4 APO + B3 Tversky FASC, aspect-preserving inputs | 0.33138 |
-| `007` | FL centreline extension ×0.9 | 0.32665 |
-| `011` | 007 + FL run-mean pooling | **0.31673** |
-| `012` | 011 + single-frame PA shrink 15% | 0.31672 |
-| `008` | 007 + public R34 PA leg | 0.32867 |
-| 3-way fusion | V5 0.4 + public 5-fold 0.4 + V4 0.2 | **0.28653** |
+Submissions are labeled by what they change, not by internal IDs:
 
+| Candidate | File | Change | Public LB |
+|---|---|---|---:|
+| Baseline | `baseline_b4_b3tversky.csv` | B4 APO + B3 Tversky FASC, aspect-preserving inputs, FL inner-edge ×1.0 | 0.33138 |
+| FL-centreline | `fl_centreline_x0.9.csv` | baseline + FL centreline ×0.9 | 0.32665 |
+| FL-runmean | `fl_centreline_runmean.csv` | FL-centreline + FL run-mean pooling | **0.31673** |
+| PA-shrink | `fl_runmean_pa_shrink.csv` | FL-runmean + single-frame PA shrink 15% | 0.31672 |
+| Public-R34 PA (rejected) | `public_r34_pa_rejected.csv` | FL-centreline + public R34 PA leg | 0.32867 |
+| 3-way fusion | `fusion_v5_public5fold_v4.csv` | V5 0.4 + public 5-fold 0.4 + V4 0.2 | **0.28653** |
+
+The full candidate guide, including rejected and unsubmitted branches, is in
+[`docs/candidate_guide.md`](docs/candidate_guide.md).
 The two geometry fixes are worth **−0.01465** with no model change. The PA-leg
 swap was rejected: its apparent +0.17° validation advantage came from 80.6%
 training-fold overlap and did not transfer to the test set.
@@ -268,13 +272,13 @@ checkpoints at `checkpoints/`. Then:
 ```bash
 # 1. probability maps for the 309 test frames
 umud-infer --apo checkpoints/apo_b4_fullw_e40_best.pt \
-           --fasc checkpoints/fasc_b3_tversky_best.pt --tag ours003
+           --fasc checkpoints/fasc_b3_tversky_best.pt --tag baseline
 
-# 2. geometry -> submission CSV (writes submissions/ours003.csv)
-umud-build ours003
+# 2. geometry -> submission CSV (writes submissions/baseline.csv)
+umud-build baseline
 
 # 3. optional: score against a ground-truth CSV, or fuse measurements
-umud-score submissions/ours003.csv ground_truth.csv
+umud-score submissions/baseline.csv ground_truth.csv
 umud-fuse --out submissions/fused.csv submissions/a.csv:0.4 submissions/b.csv:0.4 submissions/c.csv:0.2
 ```
 

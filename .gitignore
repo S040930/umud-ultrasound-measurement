@@ -6,7 +6,7 @@ checkpoints_ens/
 checkpoints_enc_b3/
 cache/
 artifacts/
-submissions/
+/submissions/
 *.pt
 *.pth
 *.onnx

@@ -1,19 +1,19 @@
-submission,recipe,public_lb,evidence,notes
-submission_3way_ens_001.csv,V5 hybrid 0.4 + public R34 5-fold 0.4 + V4 0.2; weighted PA/FL/MT fusion,0.28653,verified ledger,best reproducible-from-CSV score; V5/V4/V4-5fold weights not retained
-submission_4way_ens_001.csv,V5 + public single-fold/5-fold + V4; measurement-level fusion,0.28829,verified ledger,
-submission_repro_own_001.csv,own single-fold + own 5-fold R34; measurement-level fusion,0.30414,verified ledger,
-submission_3way_v4v5ref_001.csv,V5 + public single-fold + V4; measurement-level fusion,0.30835,verified ledger,
-submission_ours_pashrink_pool_012.csv,007 + single-frame PA shrink 15%,0.31672,verified ledger,tied with 011; difference 1e-5 is noise
-submission_ours_flrefpool_011.csv,007 + FL run-mean pooling,0.31673,verified ledger,best single-model / no-fusion candidate
-submission_ours_flref_007.csv,003 + FL centre-line extension x0.9,0.32665,verified ledger,clean fallback
-submission_ours_two_model_008.csv,007 + public R34 PA leg + PA shrink + FL run pooling,0.32867,verified ledger,rejected: PA model swap did not transfer
-submission_ours_best_003.csv,B4 APO + B3 Tversky FASC; aspect-preserving inputs,0.33138,verified ledger,reference single-model pipeline
-submission_ref_single_001.csv,"public R34 single fold, reference geometry",0.33515,verified ledger,
-submission_ours_avg_005.csv,003 + fl_mode=avg + pa_at=0.8,0.34076,verified ledger,local FL MAE improved; LB worsened
-submission_ours_flmae_006.csv,003 with FASC checkpoint selected by FL MAE,0.34237,verified ledger,local FL MAE improved; LB worsened
-submission_repro_own_ens_001.csv,own R34 5-fold single leg,0.36105,verified ledger,
-submission_repro_own_single_001.csv,own R34 single fold single leg,0.37560,verified ledger,
-submission_ultrasam_u1e22_robust_v1.csv,"UltraSam U1 e22 + robust_v1 geometry, single model",0.37925,user-reported LB,no leaderboard gain; exploratory
-submission_repro_public_ens_001.csv,public R34 5-fold single leg,0.3806,verified ledger,
-submission_own_ens_001.csv,early own 5-fold build,0.40106,verified ledger,
-submission_ours_fullw_single_001.csv,first version; FASC fed square 512x512,0.40519,verified ledger,aspect-ratio bug; PA biased 0.85 deg
+candidate,submission,recipe,public_lb,evidence,notes
+3-way fusion,fusion_v5_public5fold_v4.csv,V5 hybrid 0.4 + public R34 5-fold 0.4 + V4 0.2; weighted PA/FL/MT fusion,0.28653,verified ledger,best reproducible-from-CSV score; V5/V4/V4-5fold weights not retained
+4-way fusion,fusion_4way.csv,V5 + public single-fold/5-fold + V4; measurement-level fusion,0.28829,verified ledger,
+own single + 5-fold fusion,fusion_own_single_5fold.csv,own single-fold + own 5-fold R34; measurement-level fusion,0.30414,verified ledger,
+V5 + public single + V4 fusion,fusion_v5_public_single_v4.csv,V5 + public single-fold + V4; measurement-level fusion,0.30835,verified ledger,
+FL run-mean + PA shrink,fl_runmean_pa_shrink.csv,FL centreline + run-mean pooling + single-frame PA shrink 15%,0.31672,verified ledger,tied with FL run-mean; difference 1e-5 is noise
+FL centreline + run-mean,fl_centreline_runmean.csv,baseline + FL centreline x0.9 + FL run-mean pooling,0.31673,verified ledger,best single-model / no-fusion candidate
+FL centreline x0.9,fl_centreline_x0.9.csv,baseline + FL centreline extension x0.9,0.32665,verified ledger,first LB-verified geometry fix
+public R34 PA (rejected),public_r34_pa_rejected.csv,FL centreline + public R34 PA leg + PA shrink + FL run pooling,0.32867,verified ledger,rejected: PA model swap did not transfer
+baseline,baseline_b4_b3tversky.csv,B4 APO + B3 Tversky FASC; aspect-preserving inputs; FL inner-edge x1.0,0.33138,verified ledger,reference single-model pipeline
+public R34 single fold,public_r34_single_fold.csv,"public R34 single fold, reference geometry",0.33515,verified ledger,
+geometry avg (rejected),geometry_avg_pa08_rejected.csv,baseline + fl_mode=avg + pa_at=0.8,0.34076,verified ledger,local FL MAE improved; LB worsened
+FL-MAE FASC (rejected),fasc_flmae_rejected.csv,baseline with FASC checkpoint selected by FL MAE,0.34237,verified ledger,clean local FL MAE improved; LB worsened
+own R34 5-fold,own_r34_5fold.csv,own R34 5-fold single leg,0.36105,verified ledger,
+own R34 single fold,own_r34_single_fold.csv,own R34 single fold single leg,0.37560,verified ledger,
+UltraSam U1 e22 robust,ultrasam_u1e22_robust.csv,"UltraSam U1 e22 + robust_v1 geometry, single model",0.37925,user-reported LB,no leaderboard gain; exploratory
+public R34 5-fold,public_r34_5fold.csv,public R34 5-fold single leg,0.3806,verified ledger,
+early own R34 5-fold,own_r34_5fold_early.csv,early own 5-fold build,0.40106,verified ledger,
+first version (square FASC),first_square_fasc.csv,first version; FASC fed square 512x512,0.40519,verified ledger,aspect-ratio bug; PA biased 0.85 deg

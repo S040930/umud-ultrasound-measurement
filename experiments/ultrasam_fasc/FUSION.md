@@ -1,5 +1,11 @@
 # U1 单模型与历史五折融合
 
+> Historical note: this report uses the original internal candidate IDs
+> (003, 007, 011, …). The public repository now names candidates
+> descriptively; the mapping is in
+> [`../../docs/candidate_guide.md`](../../docs/candidate_guide.md#legacy-mapping).
+
+
 2026-11-15：用户报告 `submission_ultrasam_u1e22_robust_v1.csv` 的 LB 为 **0.37925**，未转化为榜单收益。用户解除不融合限制，允许复用历史多折与单折融合方式。
 
 本轮固定候选：U1 e22 robust_v1 单模型与自训 ResNet-34 五折，各占 0.5；独立平均最终 PA、FL、MT 测量值，不平均概率图。复用现成 CSV，不训练、不重新推理。五折输入为 `submissions/submission_repro_own_ens_001.csv`，历史 LB 0.36105。新候选成绩未知，不能由两路成绩推算融合成绩。

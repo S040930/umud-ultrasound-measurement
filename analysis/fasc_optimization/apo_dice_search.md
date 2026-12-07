@@ -1,5 +1,11 @@
 # APO 0.85 / FASC 0.45：搜索空间与当前状态
 
+> Historical note: this report uses the original internal candidate IDs
+> (003, 007, 011, …). The public repository now names candidates
+> descriptively; the mapping is in
+> [`../../docs/candidate_guide.md`](../../docs/candidate_guide.md#legacy-mapping).
+
+
 日期：2026-11-12  
 口径：`proposed_similarity_split_090_v2` 的 `kept=1` 行，泄漏审计全部为 0（exact file / decoded gray / dHash≤4 / group / component）。  
 指标：**canonical 512×512 Dice**，每图均值，`+1` 平滑，阈值 0.5。FASC 418 张，APO 210 张。

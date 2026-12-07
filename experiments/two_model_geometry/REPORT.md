@@ -1,5 +1,11 @@
 # 为什么多次实验没有提升分数：指标、标签与几何的三层复盘
 
+> Historical note: this report uses the original internal candidate IDs
+> (003, 007, 011, …). The public repository now names candidates
+> descriptively; the mapping is in
+> [`../../docs/candidate_guide.md`](../../docs/candidate_guide.md#legacy-mapping).
+
+
 日期：2026-11-14  
 范围：UMUD 309 张测试图；FASC 418 张验证图；APO 210 张验证图；本机 M4/MPS 复现 003。  
 性质：诊断 + 受控几何实验 + 两个提交候选。**没有做任何模型融合**；008 是“按测量分工”的双模型组合，不做概率或测量值平均。

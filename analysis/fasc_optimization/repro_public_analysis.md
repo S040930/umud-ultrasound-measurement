@@ -89,7 +89,7 @@
    - 单折：`archive-2` 配方（0.25 标签、30 epoch、best checkpoint）；
    - 五折：`archive-3` 配方（**0.5 标签**、15 epoch、**最后一个 epoch**）。
 4. 验证集：同一批 418 张图、同一套几何，比较公开/自有两组权重的 PA/FL/MT 误差。
-5. 测试集：用同一管线生成 [submission_repro_own_001.csv](../../results/submissions/submission_repro_own_001.csv)，与公开权重版逐图对比。
+5. 测试集：用同一管线生成 [submission_repro_own_001.csv](../../results/submissions/fusion_own_single_5fold.csv)，与公开权重版逐图对比。
 
 ## 7. 验证集对照
 

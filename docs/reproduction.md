@@ -160,15 +160,15 @@ have them.
 umud-infer \
   --apo artifacts/models/apo_b4_fullw_e40/apo_best.pt \
   --fasc artifacts/models/fasc_tversky/fasc_f0.pt \
-  --tag ours003
+  --tag baseline
 
-# geometry -> submissions/ours003.csv
-umud-build ours003 maps=ours003
+# geometry -> submissions/baseline.csv
+umud-build baseline maps=baseline
 
-# deployed 007 / 011 variants: centreline FL x0.9, with or without run-mean pooling
-umud-build ours_007 maps=ours003 fl_mode=extend_centre fl_factor=0.9
-python experiments/two_model_geometry/build_two_model.py ours_011 \
-  --apo ours003 --pa ours003 --fl ours003 \
+# deployed FL-centreline / FL-runmean variants
+umud-build fl_centreline_x0.9 maps=baseline fl_mode=extend_centre fl_factor=0.9
+python experiments/two_model_geometry/build_two_model.py fl_centreline_runmean \
+  --apo baseline --pa baseline --fl baseline \
   --fl-mode extend_centre --fl-factor 0.9 --fl-run-pool mean
 ```
 
@@ -186,8 +186,8 @@ and the ruler tick detector, which takes a few minutes on CPU.
 The score is computed on a ground-truth CSV:
 
 ```bash
-umud-score submissions/ours_011.csv /path/to/test_ground_truth.csv \
-  --compare submissions/ours_007.csv
+umud-score submissions/fl_centreline_runmean.csv /path/to/test_ground_truth.csv \
+  --compare submissions/fl_centreline_x0.9.csv
 ```
 
 The competition test ground truth is not public; this command is for the
@@ -199,16 +199,16 @@ validation fold or for the two numeric anchors (`IMG_00001/00002`).
 
 ```bash
 umud-fuse --out submissions/fused.csv \
-  results/submissions/submission_ours_flrefpool_011.csv:0.4 \
-  results/submissions/submission_repro_public_ens_001.csv:0.4 \
-  results/submissions/submission_ours_best_003.csv:0.2
+  results/submissions/fl_centreline_runmean.csv:0.4 \
+  results/submissions/public_r34_5fold.csv:0.4 \
+  results/submissions/baseline_b4_b3tversky.csv:0.2
 ```
 
 The retained 0.28653 fusion is
-`results/submissions/submission_3way_ens_001.csv`; its component weights are
+`results/submissions/fusion_v5_public5fold_v4.csv`; its component weights are
 V5 0.4 + public 5-fold 0.4 + V4 0.2. The CSV can be submitted directly, but the
 V5/V4 weights are not in this repository, so the fusion cannot be rebuilt from
-scratch. `submission_4way_ens_001.csv` (0.28829) uses the same idea with a
+scratch. `fusion_4way.csv` (0.28829) uses the same idea with a
 different mixture.
 
 ---

@@ -11,8 +11,8 @@ readable tables are in [`results/`](../results); the experiment code is under
 - 689 teams; 309 test frames; private Leaderboard.
 - Official metric: `mean(MAE/τ)`, τ = 6° / 12 mm / 3 mm.
 - Best **verified** public-LB artifact in this repository: **0.28653**
-  (`submission_3way_ens_001.csv`).
-- Best **single-model / no-fusion** artifact: **0.31673** (`011`).
+  (`fusion_v5_public5fold_v4.csv`).
+- Best **single-model / no-fusion** artifact: **0.31673** (`fl_centreline_runmean.csv`).
 - Participant-reported final private-LB score: **0.27686**, rank **143/689**.
   The corresponding CSV is not among the retained artifacts, so it cannot be
   independently checked here. The verified number is 0.28653.
@@ -21,26 +21,26 @@ readable tables are in [`results/`](../results); the experiment code is under
 
 ## 2. Verified leaderboard ledger
 
-| Submission | Recipe | Public LB |
-|---|---|---:|
-| `submission_3way_ens_001.csv` | V5 0.4 + public R34 5-fold 0.4 + V4 0.2; measurement fusion | **0.28653** |
-| `submission_4way_ens_001.csv` | V5 + single/5-fold + V4 | 0.28829 |
-| `submission_repro_own_001.csv` | own single + own 5-fold | 0.30414 |
-| `submission_3way_v4v5ref_001.csv` | V5 + public single + V4 | 0.30835 |
-| `submission_ours_pashrink_pool_012.csv` | 011 + single-frame PA shrink | 0.31672 |
-| `submission_ours_flrefpool_011.csv` | 007 + FL run pooling | **0.31673** |
-| `submission_ours_flref_007.csv` | 003 + FL centreline ×0.9 | 0.32665 |
-| `submission_ours_two_model_008.csv` | 007 + public R34 PA | 0.32867 |
-| `submission_ours_best_003.csv` | B4 APO + B3 Tversky FASC | 0.33138 |
-| `submission_ref_single_001.csv` | public R34 single fold | 0.33515 |
-| `submission_ours_avg_005.csv` | 003 + `fl_mode=avg` + `pa_at=0.8` | 0.34076 |
-| `submission_ours_flmae_006.csv` | 003 with FL-MAE-selected FASC | 0.34237 |
-| `submission_repro_own_ens_001.csv` | own 5-fold | 0.36105 |
-| `submission_repro_own_single_001.csv` | own single fold | 0.37560 |
-| `submission_ultrasam_u1e22_robust_v1.csv` | UltraSam U1 e22 + robust_v1 | 0.37925 |
-| `submission_repro_public_ens_001.csv` | public 5-fold | 0.3806 |
-| `submission_own_ens_001.csv` | early own 5-fold | 0.40106 |
-| `submission_ours_fullw_single_001.csv` | first version, square FASC input | 0.40519 |
+| Candidate | File | Recipe | Public LB |
+|---|---|---|---:|
+| 3-way fusion | `fusion_v5_public5fold_v4.csv` | V5 0.4 + public R34 5-fold 0.4 + V4 0.2; measurement fusion | **0.28653** |
+| 4-way fusion | `fusion_4way.csv` | V5 + single/5-fold + V4 | 0.28829 |
+| own single + 5-fold fusion | `fusion_own_single_5fold.csv` | own single + own 5-fold | 0.30414 |
+| V5 + public single + V4 fusion | `fusion_v5_public_single_v4.csv` | V5 + public single + V4 | 0.30835 |
+| FL run-mean + PA shrink | `fl_runmean_pa_shrink.csv` | FL-runmean + single-frame PA shrink | 0.31672 |
+| FL centreline + run-mean | `fl_centreline_runmean.csv` | FL-centreline + FL run pooling | **0.31673** |
+| FL centreline ×0.9 | `fl_centreline_x0.9.csv` | baseline + FL centreline ×0.9 | 0.32665 |
+| Public-R34 PA (rejected) | `public_r34_pa_rejected.csv` | FL-centreline + public R34 PA | 0.32867 |
+| Baseline | `baseline_b4_b3tversky.csv` | B4 APO + B3 Tversky FASC | 0.33138 |
+| Public-R34 single fold | `public_r34_single_fold.csv` | public R34 single fold | 0.33515 |
+| Geometry avg (rejected) | `geometry_avg_pa08_rejected.csv` | baseline + `fl_mode=avg` + `pa_at=0.8` | 0.34076 |
+| FL-MAE FASC (rejected) | `fasc_flmae_rejected.csv` | baseline with FL-MAE-selected FASC | 0.34237 |
+| own R34 5-fold | `own_r34_5fold.csv` | own 5-fold | 0.36105 |
+| own R34 single fold | `own_r34_single_fold.csv` | own single fold | 0.37560 |
+| UltraSam U1 e22 robust | `ultrasam_u1e22_robust.csv` | UltraSam U1 e22 + robust_v1 | 0.37925 |
+| public R34 5-fold | `public_r34_5fold.csv` | public 5-fold | 0.3806 |
+| early own R34 5-fold | `own_r34_5fold_early.csv` | early own 5-fold | 0.40106 |
+| first version (square FASC) | `first_square_fasc.csv` | first version, square FASC input | 0.40519 |
 
 The CSVs are in [`results/submissions/`](../results/submissions). The ledger is
 also in [`results/leaderboard.csv`](../results/leaderboard.csv).
@@ -57,26 +57,26 @@ ground truth; it can reject a clearly bad change but cannot rank candidates.
 
 | Candidate | Change | PA mean | FL mean | Within-run FL sd | Consensus | Anchor | Public LB |
 |---|---|---:|---:|---:|---:|---:|---:|
-| 003 | inner-edge FL ×1.0 | 16.32 | 86.11 | 3.34 | 0.296 | 0.847 | 0.33138 |
-| 007 | centreline FL ×0.9 | 16.32 | 82.65 | 2.61 | 0.278 | 0.827 | 0.32665 |
-| 011 | 007 + FL run-mean | 16.32 | 82.65 | **0** | 0.276 | 0.827 | **0.31673** |
-| 012 | 011 + PA shrink 15% | 16.24 | 82.65 | **0** | 0.275 | 0.825 | 0.31672 |
-| 008 | 007 + public R34 PA | 16.33 | 82.65 | 0 | 0.270 | 0.822 | 0.32867 |
-| public reference | public geometry | 16.53 | 82.81 | 2.66 | 0.236 | 0.658 | 0.33515 |
+| Baseline | inner-edge FL ×1.0 | 16.32 | 86.11 | 3.34 | 0.296 | 0.847 | 0.33138 |
+| FL-centreline | centre-line FL ×0.9 | 16.32 | 82.65 | 2.61 | 0.278 | 0.827 | 0.32665 |
+| FL-runmean | + FL run-mean | 16.32 | 82.65 | **0** | 0.276 | 0.827 | **0.31673** |
+| PA-shrink | + PA shrink 15% | 16.24 | 82.65 | **0** | 0.275 | 0.825 | 0.31672 |
+| Public-R34 PA | + public R34 PA | 16.33 | 82.65 | 0 | 0.270 | 0.822 | 0.32867 |
+| Public reference | public geometry | 16.53 | 82.81 | 2.66 | 0.236 | 0.658 | 0.33515 |
 
 Readings:
 
-- **007 − 003 = −0.00473.** Changing the FL definition from inner edge ×1.0 to
+- **FL-centreline − baseline = −0.00473.** Changing the FL definition from inner edge ×1.0 to
   centreline ×0.9 reduced within-run FL sd from 3.34 to 2.61 mm and FL mean from
   86.1 to 82.7 mm. This is the one LB-verified geometry step.
-- **011 − 007 = −0.00992.** Run-mean pooling drives the within-run sd to zero.
+- **FL-runmean − FL-centreline = −0.00992.** Run-mean pooling drives the within-run sd to zero.
   The local consensus predicted only ~0.001–0.002; it badly under-estimated a
   variance-reduction intervention.
-- **012 − 011 = −0.00001.** Single-frame PA shrinkage is neutral.
-- **008 − 007 = +0.00202.** The public R34 PA leg looked 0.17° better on
+- **PA-shrink − FL-runmean = −0.00001.** Single-frame PA shrinkage is neutral.
+- **Public-R34 PA − FL-centreline = +0.00202.** The public R34 PA leg looked 0.17° better on
   validation, but 80.6% of the validation images were in its training fold; the
   advantage did not transfer. This is the counter-example to sorting PA changes
-  by the local consensus: the consensus preferred 008 (0.270 vs 0.278), the LB
+  by the local consensus: the consensus preferred Public-R34 PA (0.270 vs 0.278), the LB
   did not.
 - The public reference has a better consensus and anchor score but a worse LB
   (0.33515). The consensus is not a substitute for the leaderboard.
@@ -292,10 +292,10 @@ Source: [`experiments/usfm_radimagenet/USFM_RADIMAGENET.md`](../experiments/usfm
 
 ### The three "local better, LB worse" submissions
 
-| Submission | Local change | Public LB |
+| Candidate | Local change | Public LB |
 |---|---|---:|
-| 005 | FL MAE 3.244 → 2.398 mm (`fl_mode=avg`, `pa_at=0.8`) | 0.33138 → **0.34076** |
-| 006 | FL MAE 3.748 → 3.597 mm (clean, FL-MAE-selected FASC) | 0.33138 → **0.34237** |
+| Geometry avg | FL MAE 3.244 → 2.398 mm (`fl_mode=avg`, `pa_at=0.8`) | 0.33138 → **0.34076** |
+| FL-MAE FASC | FL MAE 3.748 → 3.597 mm (clean, FL-MAE-selected FASC) | 0.33138 → **0.34237** |
 
 Both changes were fair on the local proxy and both lost on the LB. The proxy
 targets for PA/FL are generated by the same geometry and the same predicted APO,

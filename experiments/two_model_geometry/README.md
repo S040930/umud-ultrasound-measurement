@@ -12,8 +12,8 @@ two-model submission builder. The full report is [`REPORT.md`](REPORT.md).
 - PA error is angle-dominated; FL error is extrapolation-dominated. The latter
   conclusion needs the corrected oracle construction (see `val_segment_gap.py`
   versus `../ultrasam_fasc/audit_oracles.py`).
-- The only LB-verified geometry steps are FL centreline ×0.9 (007) and FL
-  run-mean pooling (011); together they moved 003 from 0.33138 to 0.31673.
+- The only LB-verified geometry steps are FL centreline ×0.9 and FL run-mean
+  pooling; together they moved the baseline from 0.33138 to 0.31673.
 - PA model replacement (public R34) and single-frame PA shrinkage did not help.
 
 ## Scripts

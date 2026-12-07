@@ -1,6 +1,6 @@
 # UMUD — 面向测量的超声肌肉结构自动分析
 
-[English](README.md) · [方法](docs/method.md) · [结果](docs/results.md) · [复现](docs/reproduction.md)
+[English](README.md) · [方法](docs/method.md) · [结果](docs/results.md) · [候选说明](docs/candidate_guide.md) · [复现](docs/reproduction.md)
 
 本项目是 Kaggle **UMUD Challenge** 的代码与实验结果：从超声图像自动测量
 **肌肉厚度（MT）**、**羽状角（PA）** 和 **肌束长度（FL）**。竞赛评分的是三项
@@ -19,8 +19,8 @@ score = mean( MAE_target / τ_target ),   τ = (PA 6°, FL 12 mm, MT 3 mm)     �
 
 | 结果 | 数值 | 说明 |
 |---|---:|---|
-| **公开榜最佳（可验证文件）** | **0.28653** | 三路测量级融合 `submission_3way_ens_001.csv` |
-| **公开榜最佳单模型（无融合）** | **0.31673** | B4 APO + B3 Tversky FASC + 几何修正（`011`） |
+| **公开榜最佳（可验证文件）** | **0.28653** | 三路测量级融合 `fusion_v5_public5fold_v4.csv` |
+| **公开榜最佳单模型（无融合）** | **0.31673** | B4 APO + B3 Tversky FASC + 几何修正（`fl_centreline_runmean.csv`） |
 | **单模型提升** | **0.33138 → 0.31673（−4.4%）** | 两项几何修正，模型不变 |
 | APO Dice | **0.8504** | canonical 512×512，210 张验证图，单折 |
 | FASC Dice | **0.45855** | canonical 512×512，418 张验证图，BOX 标签 |
@@ -97,15 +97,19 @@ flowchart LR
 
 ### 榜单进展（已验证文件）
 
-| 候选 | 改动 | 公开 LB |
-|---|---|---:|
-| `003` | B4 APO + B3 Tversky FASC，保持原图比例 | 0.33138 |
-| `007` | FL 改为中心线延长 ×0.9 | 0.32665 |
-| `011` | 007 + FL 按视频 run 均值平滑 | **0.31673** |
-| `012` | 011 + 单帧 PA 收缩 15% | 0.31672 |
-| `008` | 007 + 公开 R34 出 PA | 0.32867 |
-| 三路融合 | V5 0.4 + 公开五折 0.4 + V4 0.2 | **0.28653** |
+提交按“改了什么”命名，不再使用内部编号：
 
+| 候选 | 文件 | 改动 | 公开 LB |
+|---|---|---|---:|
+| Baseline | `baseline_b4_b3tversky.csv` | B4 APO + B3 Tversky FASC，保持原图比例，FL 内缘 ×1.0 | 0.33138 |
+| FL-centreline | `fl_centreline_x0.9.csv` | baseline + FL 中心线 ×0.9 | 0.32665 |
+| FL-runmean | `fl_centreline_runmean.csv` | FL-centreline + FL 按视频 run 均值 | **0.31673** |
+| PA-shrink | `fl_runmean_pa_shrink.csv` | FL-runmean + 单帧 PA 收缩 15% | 0.31672 |
+| Public-R34 PA（否决） | `public_r34_pa_rejected.csv` | FL-centreline + 公开 R34 出 PA | 0.32867 |
+| 三路融合 | `fusion_v5_public5fold_v4.csv` | V5 0.4 + 公开五折 0.4 + V4 0.2 | **0.28653** |
+
+完整的主线、被否决和未提交分支见
+[`docs/candidate_guide.md`](docs/candidate_guide.md)。
 两项几何修正合计 **−0.01465**，没有换模型。PA 换公开 R34 被否决：它在验证集上
 的 +0.17° 优势有 80.6% 训练折重叠，没有迁移到测试集。
 
@@ -207,13 +211,13 @@ pip install -e .
 ```bash
 # 1. 309 张测试图的概率图
 umud-infer --apo checkpoints/apo_b4_fullw_e40_best.pt \
-           --fasc checkpoints/fasc_b3_tversky_best.pt --tag ours003
+           --fasc checkpoints/fasc_b3_tversky_best.pt --tag baseline
 
-# 2. 几何 -> submissions/ours003.csv
-umud-build ours003 maps=ours003
+# 2. 几何 -> submissions/baseline.csv
+umud-build baseline maps=baseline
 
 # 3. 可选：对真值 CSV 评分，或做测量级融合
-umud-score submissions/ours003.csv ground_truth.csv
+umud-score submissions/baseline.csv ground_truth.csv
 umud-fuse --out submissions/fused.csv submissions/a.csv:0.4 submissions/b.csv:0.4 submissions/c.csv:0.2
 ```
 
